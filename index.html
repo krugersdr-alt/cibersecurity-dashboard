@@ -21,7 +21,6 @@
     --card:         #FFFFFF;
     --card2:        #F2F1EF;
     --border:       #E8E5E0;
-    --border-dark:  rgba(255,255,255,0.08);
     --border2:      rgba(255,91,0,0.22);
     --text:         #21272A;
     --text2:        #3C464B;
@@ -45,18 +44,21 @@
   body::before {
     content: '';
     position: fixed; inset: 0;
-    background-image: radial-gradient(circle at 85% 10%, rgba(255,91,0,0.04) 0%, transparent 38%);
+    background-image:
+      radial-gradient(circle at 90% 5%, rgba(255,91,0,0.06) 0%, transparent 35%),
+      radial-gradient(circle at 10% 90%, rgba(255,91,0,0.04) 0%, transparent 35%);
     pointer-events: none; z-index: 0;
   }
 
+  /* ══ TOPBAR ══ */
   .topbar {
     position: sticky; top: 0; z-index: 100;
-    background: #0f1315;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    background: linear-gradient(135deg, #0f1315 0%, #1a1f22 100%);
+    border-bottom: 1px solid rgba(255,91,0,0.15);
     padding: 0 2.5rem;
     height: 64px;
     display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.3);
   }
   .topbar-left { display: flex; align-items: center; gap: 14px; }
   .logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
@@ -65,18 +67,20 @@
   .topbar-right { display: flex; align-items: center; gap: 14px; }
   .last-update { font-size: 0.72rem; color: rgba(255,255,255,0.35); }
   .btn-refresh {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.55);
+    background: rgba(255,91,0,0.1);
+    border: 1px solid rgba(255,91,0,0.25);
+    color: rgba(255,255,255,0.7);
     border-radius: 8px; padding: 7px 16px;
     font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600;
     cursor: pointer; transition: all 0.2s;
     display: flex; align-items: center; gap: 6px;
   }
-  .btn-refresh:hover { border-color: var(--orange); color: var(--orange); background: rgba(255,91,0,0.08); }
+  .btn-refresh:hover { border-color: var(--orange); color: var(--orange); background: rgba(255,91,0,0.15); }
 
+  /* ── MAIN ── */
   .main { position: relative; z-index: 1; width: 100%; padding: 2.5rem 2.5rem 5rem; }
 
+  /* ── PAGE HEADER ── */
   .page-header {
     margin-bottom: 2rem;
     animation: fadeUp 0.5s ease both;
@@ -103,6 +107,7 @@
   }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
 
+  /* ── LOADING ── */
   #loading-state { text-align: center; padding: 6rem 0; }
   .loader-ring {
     width: 48px; height: 48px; border: 3px solid var(--border);
@@ -113,6 +118,7 @@
   .error-state { text-align: center; padding: 4rem 0; display: none; }
   .error-state p { color: var(--muted2); font-size: .9rem; margin-top: .5rem; }
 
+  /* ══ TOP ZONE ══ */
   .top-zone {
     display: grid;
     grid-template-columns: 1fr 300px;
@@ -122,27 +128,34 @@
   }
   @media (max-width: 960px) { .top-zone { grid-template-columns: 1fr; } }
 
+  /* Radar card — fondo oscuro */
   .radar-card {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #0f1315 0%, #1c2226 100%);
+    border: 1px solid rgba(255,91,0,0.2);
     border-radius: 20px;
     padding: 1.75rem;
-    box-shadow: 0 2px 8px rgba(33,39,42,.05);
-    transition: border-color .25s, box-shadow .25s;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04);
     animation: fadeUp .5s ease both;
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
   }
-  .radar-card:hover { border-color: var(--border2); box-shadow: 0 6px 24px rgba(255,91,0,.07); }
+  .radar-card::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(255,91,0,0.12), transparent 65%);
+    pointer-events: none;
+  }
   .radar-card .chart-wrap { flex: 1; min-height: 420px; }
+  .radar-card .chart-title { color: rgba(255,255,255,0.6); }
+  .radar-card .chart-title::before { background: linear-gradient(180deg, var(--orange), var(--orange-light)); }
 
   .right-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    display: flex; flex-direction: column; gap: 1rem;
     animation: fadeUp .5s .08s ease both;
   }
 
+  /* KPI cards */
   .kpi-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -153,7 +166,13 @@
     box-shadow: 0 2px 8px rgba(33,39,42,.05);
     flex-shrink: 0;
   }
-  .kpi-card:hover { border-color: var(--border2); transform: translateX(3px); box-shadow: 0 6px 24px rgba(255,91,0,.10); }
+  .kpi-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,91,0,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .kpi-card:hover { border-color: var(--border2); transform: translateX(3px); box-shadow: 0 6px 24px rgba(255,91,0,.12); }
   .kpi-card::before {
     content: '';
     position: absolute; top: 12%; left: 0; bottom: 12%;
@@ -167,19 +186,48 @@
   .kpi-value.orange { color: var(--orange); }
   .kpi-sub { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
 
+  /* Dim crítica — gradiente naranja igual que Cloud */
   .dim-critica-card {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #FF5B00 0%, #FF7A2E 100%);
+    border: none;
     border-radius: 16px;
     padding: 1.5rem;
-    box-shadow: 0 2px 8px rgba(33,39,42,.05);
-    transition: border-color .25s, box-shadow .25s;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(255,91,0,0.35);
+    flex: 1; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
   }
-  .dim-critica-card:hover { border-color: var(--border2); box-shadow: 0 6px 24px rgba(255,91,0,.07); }
+  .dim-critica-card::before {
+    content: '';
+    position: absolute; bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 65%);
+  }
+  .dim-critica-card .chart-title { color: rgba(255,255,255,0.7); }
+  .dim-critica-card .chart-title::before { background: rgba(255,255,255,0.4); }
 
+  .dim-critica-inner {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; flex: 1; gap: .4rem;
+  }
+  .dim-critica-badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px; padding: 4px 14px;
+    font-size: .65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: #fff; margin-bottom: .5rem;
+  }
+  #dim-critica-nombre {
+    font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 900;
+    color: #fff; text-align: center; line-height: 1.1; letter-spacing: -.5px;
+  }
+  .dim-critica-label { font-size: .76rem; color: rgba(255,255,255,0.7); font-weight: 400; }
+  #dim-critica-score {
+    font-size: clamp(2.2rem, 3vw, 3rem); font-weight: 900;
+    color: #fff; line-height: 1; margin-top: .75rem; letter-spacing: -1px;
+  }
+  .dim-critica-sublabel { font-size: .72rem; color: rgba(255,255,255,0.65); }
+
+  /* ── SECTION LABEL ── */
   .section-label {
     font-size: .65rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 1.5px; color: var(--muted);
@@ -190,16 +238,23 @@
 
   .charts-row { display: grid; gap: 1.25rem; margin-bottom: 1.25rem; }
   .charts-row-2  { grid-template-columns: 1fr 1fr; }
-  .charts-row-21 { grid-template-columns: 2fr 1fr; }
-  @media (max-width: 960px) { .charts-row-2,.charts-row-21 { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .charts-row-2 { grid-template-columns: 1fr; } }
 
+  /* Chart cards con línea superior naranja */
   .chart-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 20px;
     padding: 1.75rem; animation: fadeUp .5s ease both;
     transition: border-color .25s, box-shadow .25s;
     box-shadow: 0 2px 8px rgba(33,39,42,.05);
+    position: relative; overflow: hidden;
   }
-  .chart-card:hover { border-color: var(--border2); box-shadow: 0 6px 24px rgba(255,91,0,.07); }
+  .chart-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light), transparent);
+    border-radius: 20px 20px 0 0;
+  }
+  .chart-card:hover { border-color: var(--border2); box-shadow: 0 8px 32px rgba(255,91,0,.09); }
 
   .chart-title {
     font-size: .72rem; font-weight: 700; text-transform: uppercase;
@@ -213,43 +268,27 @@
   }
   .chart-wrap { position: relative; width: 100%; }
 
+  /* Nivel list */
   .nivel-list { display: flex; flex-direction: column; gap: 1rem; }
   .nivel-item { display: flex; align-items: center; gap: 1rem; }
+  .nivel-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .nivel-name { font-size: .82rem; color: var(--text2); min-width: 190px; white-space: nowrap; font-weight: 500; }
-  .nivel-bar-bg { flex: 1; height: 7px; background: var(--card2); border-radius: 7px; overflow: hidden; }
-  .nivel-bar-fill { height: 100%; border-radius: 7px; transition: width 1s ease .3s; }
-  .nivel-pct { font-size: .82rem; font-weight: 700; min-width: 44px; text-align: right; }
+  .nivel-bar-bg { flex: 1; height: 8px; background: var(--card2); border-radius: 8px; overflow: hidden; }
+  .nivel-bar-fill { height: 100%; border-radius: 8px; transition: width 1s ease .3s; }
+  .nivel-count { font-size: .78rem; font-weight: 700; min-width: 28px; text-align: right; color: var(--muted); }
+  .nivel-pct { font-size: .78rem; font-weight: 700; min-width: 44px; text-align: right; }
 
-  .dim-critica-inner {
-    display: flex; flex-direction: column; align-items: center;
-    justify-content: center; flex: 1; gap: .4rem;
-  }
-  .dim-critica-badge {
-    background: var(--orange-pale); border: 1px solid var(--border2);
-    border-radius: 50px; padding: 4px 14px;
-    font-size: .65rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 1px; color: var(--orange); margin-bottom: .5rem;
-  }
-  #dim-critica-nombre {
-    font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 900;
-    color: var(--orange); text-align: center; line-height: 1.1; letter-spacing: -.5px;
-  }
-  .dim-critica-label { font-size: .76rem; color: var(--muted2); font-weight: 400; }
-  #dim-critica-score {
-    font-size: clamp(2.2rem, 3vw, 3rem); font-weight: 900;
-    color: var(--dark); line-height: 1; margin-top: .75rem; letter-spacing: -1px;
-  }
-  .dim-critica-sublabel { font-size: .72rem; color: var(--muted); }
-
+  /* Dim bars */
   .dim-list { display: flex; flex-direction: column; gap: 1.1rem; }
   .dim-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .45rem; }
   .dim-name { font-size: .82rem; color: var(--text2); font-weight: 500; }
   .dim-score { font-size: .82rem; font-weight: 700; color: var(--orange); }
-  .dim-bg { height: 8px; background: var(--card2); border-radius: 8px; overflow: hidden; }
+  .dim-bg { height: 10px; background: var(--card2); border-radius: 10px; overflow: hidden; }
   .dim-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--orange), var(--orange-light));
-    border-radius: 8px; transition: width 1.2s ease .2s;
+    border-radius: 10px; transition: width 1.2s ease .2s;
+    box-shadow: 0 2px 8px rgba(255,91,0,0.3);
   }
 
   @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
@@ -286,12 +325,12 @@
 
   <div id="dashboard" style="display:none;">
 
+    <!-- TOP ZONE -->
     <div class="top-zone">
       <div class="radar-card">
         <div class="chart-title">Radar de Dimensiones Promedio</div>
         <div class="chart-wrap"><canvas id="chart-radar"></canvas></div>
       </div>
-
       <div class="right-stack">
         <div class="kpi-card">
           <div class="kpi-inner">
@@ -327,6 +366,7 @@
       </div>
     </div>
 
+    <!-- ANÁLISIS -->
     <div class="section-label">Análisis de madurez</div>
 
     <div class="charts-row charts-row-2">
@@ -434,6 +474,11 @@ function renderDashboard(rows) {
   document.getElementById('kpi-score-avg').textContent = scoreAvg;
   document.getElementById('kpi-pct-avg').textContent   = pctAvg + '%';
 
+  // Dimensión más crítica
+  const minIdx = dimAvgs.indexOf(Math.min(...dimAvgs));
+  document.getElementById('dim-critica-nombre').textContent = dimShort[minIdx];
+  document.getElementById('dim-critica-score').textContent  = dimAvgs[minIdx] + '/5';
+
   // Niveles
   const nivelColors = {
     'Madurez consolidada':      '#16a34a',
@@ -450,18 +495,15 @@ function renderDashboard(rows) {
     const color = nivelColors[name] || '#FF5B00';
     nivelList.innerHTML += `
       <div class="nivel-item">
+        <div class="nivel-dot" style="background:${color};box-shadow:0 0 6px ${color}88;"></div>
         <div class="nivel-name">${name}</div>
-        <div class="nivel-bar-bg"><div class="nivel-bar-fill" style="width:${pct}%;background:${color};"></div></div>
+        <div class="nivel-bar-bg"><div class="nivel-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${color},${color}99);"></div></div>
+        <div class="nivel-count">${count}</div>
         <div class="nivel-pct" style="color:${color};">${pct}%</div>
       </div>`;
   });
 
-  // Dimensión más crítica
-  const minIdx = dimAvgs.indexOf(Math.min(...dimAvgs));
-  document.getElementById('dim-critica-nombre').textContent = dimShort[minIdx];
-  document.getElementById('dim-critica-score').textContent  = dimAvgs[minIdx] + '/5';
-
-  // Barras por dimensión
+  // Dim bars
   const dimListEl = document.getElementById('dim-list');
   dimListEl.innerHTML = '';
   dimKeys.forEach((k, i) => {
@@ -476,28 +518,33 @@ function renderDashboard(rows) {
       </div>`;
   });
 
-  // Radar
+  // Radar — fondo oscuro, colores claros igual que Cloud
   charts.radar = new Chart(document.getElementById('chart-radar'), {
     type: 'radar',
     data: {
       labels: dimLabels,
       datasets: [{ label:'Promedio', data:dimAvgs,
-        backgroundColor:'rgba(255,91,0,0.1)', borderColor:'#FF5B00',
-        borderWidth:2, pointBackgroundColor:'#FF5B00', pointRadius:5 }]
+        backgroundColor:'rgba(255,91,0,0.15)',
+        borderColor:'#FF5B00',
+        borderWidth:2.5,
+        pointBackgroundColor:'#FF5B00',
+        pointBorderColor:'#fff',
+        pointBorderWidth:2,
+        pointRadius:6 }]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       scales: { r: { min:0, max:5,
-        ticks:{ stepSize:1, color:'#8A9099', backdropColor:'transparent', font:{ size:11 } },
-        grid:{ color:'rgba(33,39,42,0.08)' },
-        angleLines:{ color:'rgba(33,39,42,0.08)' },
-        pointLabels:{ color:'#3C464B', font:{ size:13, weight:'600' } }
+        ticks:{ stepSize:1, color:'rgba(255,255,255,0.4)', backdropColor:'transparent', font:{ size:10 } },
+        grid:{ color:'rgba(255,255,255,0.08)' },
+        angleLines:{ color:'rgba(255,255,255,0.08)' },
+        pointLabels:{ color:'rgba(255,255,255,0.75)', font:{ size:12, weight:'600' } }
       }},
       plugins:{ legend:{ display:false } }
     }
   });
 
-  // Timeline
+  // Timeline con gradiente igual que Cloud
   const byDay = {};
   norm.forEach(r => {
     const raw = r.timestamp || ''; let dateKey = '';
@@ -512,42 +559,57 @@ function renderDashboard(rows) {
   charts.timeline = new Chart(document.getElementById('chart-timeline'), {
     type:'line',
     data:{ labels:sortedDays, datasets:[{ label:'Score promedio', data:dayAvgs,
-      borderColor:'#FF5B00', backgroundColor:'rgba(255,91,0,0.07)',
-      borderWidth:2, pointBackgroundColor:'#FF5B00', pointRadius:3, fill:true, tension:0.4 }] },
+      borderColor:'#FF5B00',
+      backgroundColor: (ctx) => {
+        const g = ctx.chart.ctx.createLinearGradient(0,0,0,240);
+        g.addColorStop(0,'rgba(255,91,0,0.25)');
+        g.addColorStop(1,'rgba(255,91,0,0)');
+        return g;
+      },
+      borderWidth:2.5, pointBackgroundColor:'#FF5B00',
+      pointBorderColor:'#fff', pointBorderWidth:2,
+      pointRadius:5, fill:true, tension:0.4 }] },
     options:{ responsive:true, maintainAspectRatio:false,
       scales:{ y:{min:0,max:20,grid:{color:'rgba(33,39,42,0.06)'},ticks:{color:'#8A9099'}},
                x:{grid:{display:false},ticks:{color:'#8A9099',maxRotation:45}} },
       plugins:{legend:{display:false}} }
   });
 
-  // Histograma
+  // Histograma con colores semánticos
   const buckets      = ['1–4','5–8','9–12','13–16','17–20'];
   const bucketColors = ['#dc2626','#FF5B00','#d97706','#84cc16','#16a34a'];
   const bucketCounts = [0,0,0,0,0];
   scores.forEach(s => { if(s<=4)bucketCounts[0]++; else if(s<=8)bucketCounts[1]++; else if(s<=12)bucketCounts[2]++; else if(s<=16)bucketCounts[3]++; else bucketCounts[4]++; });
   charts.hist = new Chart(document.getElementById('chart-hist'), {
     type:'bar',
-    data:{ labels:buckets, datasets:[{ label:'Diagnósticos', data:bucketCounts, backgroundColor:bucketColors, borderRadius:6, borderSkipped:false }] },
+    data:{ labels:buckets, datasets:[{
+      label:'Diagnósticos', data:bucketCounts,
+      backgroundColor:bucketColors,
+      borderRadius:8, borderSkipped:false, borderWidth:0
+    }] },
     options:{ responsive:true, maintainAspectRatio:false,
       scales:{ y:{grid:{color:'rgba(33,39,42,0.06)'},ticks:{color:'#8A9099',stepSize:1}},
                x:{grid:{display:false},ticks:{color:'#8A9099'}} },
       plugins:{legend:{display:false}} }
   });
 
-  // Score % por dimensión
+  // Score % por dimensión horizontal
   const dimPctAvgs = dimAvgs.map(a=>+((a/5)*100).toFixed(1));
+  const dimColors  = ['#FF5B00','#FF7A2E','#ffaa00','#ff4500'];
   charts.dimsBar = new Chart(document.getElementById('chart-dims-bar'), {
     type:'bar',
-    data:{ labels:dimShort, datasets:[{ label:'% Promedio', data:dimPctAvgs,
-      backgroundColor:dimPctAvgs.map(v=>v<=20?'#dc2626':v<=40?'#FF5B00':v<=60?'#d97706':'#16a34a'),
-      borderRadius:6, borderSkipped:false }] },
+    data:{ labels:dimShort, datasets:[{
+      label:'% Promedio', data:dimPctAvgs,
+      backgroundColor: dimColors,
+      borderRadius:8, borderSkipped:false
+    }] },
     options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y',
       scales:{ x:{min:0,max:100,grid:{color:'rgba(33,39,42,0.06)'},ticks:{color:'#8A9099',callback:v=>v+'%'}},
                y:{grid:{display:false},ticks:{color:'#3C464B'}} },
       plugins:{legend:{display:false}} }
   });
 
-  // Por semana
+  // Por semana con gradiente
   const byWeek = {};
   norm.forEach(r => {
     const raw=r.timestamp||''; let d;
@@ -559,10 +621,18 @@ function renderDashboard(rows) {
   const sortedWeeks = Object.keys(byWeek).sort();
   charts.weekly = new Chart(document.getElementById('chart-weekly'), {
     type:'bar',
-    data:{ labels:sortedWeeks, datasets:[{ label:'Diagnósticos',
+    data:{ labels:sortedWeeks, datasets:[{
+      label:'Diagnósticos',
       data:sortedWeeks.map(w=>byWeek[w]),
-      backgroundColor:'rgba(255,91,0,0.7)', borderColor:'#FF5B00',
-      borderWidth:1, borderRadius:6, borderSkipped:false }] },
+      backgroundColor: (ctx) => {
+        const g = ctx.chart.ctx.createLinearGradient(0,0,0,260);
+        g.addColorStop(0,'rgba(255,91,0,0.9)');
+        g.addColorStop(1,'rgba(255,91,0,0.3)');
+        return g;
+      },
+      borderColor:'#FF5B00', borderWidth:0,
+      borderRadius:8, borderSkipped:false
+    }] },
     options:{ responsive:true, maintainAspectRatio:false,
       scales:{ y:{grid:{color:'rgba(33,39,42,0.06)'},ticks:{color:'#8A9099',stepSize:1}},
                x:{grid:{display:false},ticks:{color:'#8A9099',maxRotation:45}} },
